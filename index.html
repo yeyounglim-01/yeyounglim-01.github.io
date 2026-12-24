@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Yeyoung Lim — Creative Designer × AI Engineer</title>
+  <title>Yeyoung Lim — AI Creative Designer</title>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Pinyon+Script&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet"/>
   <style>
     :root {
@@ -77,20 +77,6 @@
     }
     .hero-tl { top: 72px; left: 48px; }
     .hero-tr { top: 72px; right: 48px; }
-    .hero-bl { bottom: 44px; left: 48px; }
-    .hero-br { bottom: 44px; right: 48px; }
-
-    /* name label — right side */
-    .hero-name-label {
-      position: absolute; z-index: 3;
-      right: 48px; top: 50%;
-      transform: translateY(-50%);
-      font-family: 'Space Mono', monospace;
-      font-size: .62rem; letter-spacing: .14em;
-      text-transform: uppercase; color: #555;
-      writing-mode: vertical-rl;
-      text-orientation: mixed;
-    }
 
     /* display text wrap */
     .hero-display-wrap {
@@ -120,7 +106,7 @@
     /* bottom-left desc + cta */
     .hero-bottom-left {
       position: absolute; z-index: 3;
-      left: 48px; bottom: 88px;
+      left: 48px; bottom: 44px;
       max-width: 340px;
     }
     .hero-desc {
@@ -191,6 +177,15 @@
       border: none; border-top: 1px solid var(--border);
       margin: 12px 0;
     }
+    .about-meta strong { color: var(--dark); font-weight: 700; }
+    .about-meta a { color: inherit; overflow-wrap: anywhere; }
+    .about-contact {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .about-contact .social-link:hover { color: var(--dark); }
     .about-name-script {
       font-family: 'Inter', sans-serif;
       font-size: 2.2rem; font-weight: 800;
@@ -209,156 +204,138 @@
     /* ── PROJECTS ── */
     #projects { background: var(--off); border-bottom: 1px solid var(--border); }
 
-    /* slider nav */
-    .proj-slider-nav {
-      display: flex; gap: 8px;
+    .project-controls {
+      display: flex;
       justify-content: flex-end;
+      gap: 8px;
       margin-bottom: 28px;
     }
-    .proj-nav-btn {
+    .project-controls button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      color: var(--mid);
       font-family: 'Space Mono', monospace;
       font-size: .7rem;
-      background: none; border: 1px solid var(--border);
-      color: var(--mid);
-      width: 34px; height: 34px;
+      background: transparent;
       cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .2s;
+      display: grid;
+      place-items: center;
+      transition: color .2s, border-color .2s;
     }
-    .proj-nav-btn:hover { border-color: var(--dark); color: var(--dark); }
-
-    .proj-gallery {
+    .project-controls button:hover { border-color: var(--dark); color: var(--dark); }
+    .project-slider {
       display: flex;
       gap: 28px;
       overflow-x: auto;
-      scroll-behavior: smooth;
-      padding-bottom: 12px;
+      padding: 4px 4px 12px;
       scrollbar-width: none;
-      -ms-overflow-style: none;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 4px;
     }
-    .proj-gallery::-webkit-scrollbar { display: none; }
-
-    .proj-item {
-      flex: 0 0 210px;
-      opacity: 0;
-      transform: translateX(48px) scale(.97);
-      transition: opacity .42s ease, transform .42s ease;
+    .project-card {
+      display: block;
+      flex: 0 0 var(--project-width, 210px);
+      min-width: 0;
+      color: var(--dark);
+      text-decoration: none;
+      scroll-snap-align: start;
+      transition: flex-basis .28s ease;
     }
-    .proj-item.proj-visible {
-      opacity: 1;
-      transform: translateX(0) scale(1);
+    @media (hover: hover) and (pointer: fine) and (min-width: 700px) {
+      .project-card:hover,
+      .project-card:has(:focus-visible),
+      .project-card:focus-visible { flex-basis: 330px; }
     }
-
-    .proj-item-num {
+    @media (prefers-reduced-motion: reduce) {
+      .project-card { transition: none; }
+    }
+    .project-number {
+      display: block;
       font-family: 'Space Mono', monospace;
-      font-size: .62rem; color: var(--mid);
+      font-size: .62rem;
+      color: var(--mid);
       letter-spacing: .08em;
       margin-bottom: 14px;
-      display: block;
     }
-
-    /* image area — portrait ratio */
-    .proj-img {
+    .project-media {
+      display: block;
       width: 100%;
-      aspect-ratio: 3 / 4;
+      height: 280px;
       overflow: hidden;
       position: relative;
+      background: var(--white);
       margin-bottom: 16px;
-      background: #FFFFFF;
-      cursor: default;
     }
-    .proj-img img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center center;
-      filter: grayscale(100%) contrast(1.08) brightness(.95);
+    .project-media img {
       display: block;
-      transition: transform .5s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(60%) contrast(1.08) brightness(.95);
     }
-    .proj-img:hover img { transform: scale(1.04); }
-
-    /* hover overlay — description */
-    .proj-img-overlay {
-      position: absolute; inset: 0;
-      background: rgba(24,24,24,.82);
-      display: flex; align-items: center; justify-content: center;
-      padding: 20px;
-      opacity: 0;
-      transition: opacity .3s ease;
+    .project-media .project-cover-right { object-position: 95% center; }
+    @media (max-width: 900px) {
+      .project-card { --project-width: 170px; }
+      .project-media { height: calc(170px * 4 / 3); }
     }
-    .proj-img:hover .proj-img-overlay { opacity: 1; }
-    .proj-img-overlay p {
-      font-family: 'Inter', 'Noto Sans KR', sans-serif;
-      font-size: .75rem; color: rgba(255,255,255,.88);
-      line-height: 1.75; text-align: center;
-      word-break: keep-all;
+    @media (max-width: 540px) {
+      .project-card { --project-width: 150px; }
+      .project-media { height: 200px; }
     }
-
-    /* placeholder when no image */
-    .proj-img-placeholder {
-      width: 100%; height: 100%;
-      display: flex; align-items: center; justify-content: center;
+    .project-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #000;
+      pointer-events: none;
     }
-    .proj-img-placeholder span {
-      font-family: 'Great Vibes', cursive;
-      font-size: 2.8rem;
-      color: rgba(255,255,255,.12);
-      user-select: none;
-    }
-
-    .proj-info { padding: 0; }
-
-    .proj-name {
+    .project-type {
+      display: block;
       font-family: 'Space Mono', 'Noto Sans KR', monospace;
-      font-size: .65rem; font-weight: 700;
-      letter-spacing: .06em; text-transform: uppercase;
-      color: var(--dark); margin-bottom: 4px;
-      line-height: 1.5;
-    }
-
-    .proj-year {
-      font-family: 'Space Mono', 'Noto Sans KR', monospace;
-      font-size: .58rem; color: var(--mid);
+      font-size: .58rem;
+      color: var(--mid);
       letter-spacing: .08em;
       margin-bottom: 12px;
     }
-
-    .proj-desc-short {
+    .project-card h3 {
+      font-family: 'Space Mono', 'Noto Sans KR', monospace;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--dark);
+      line-height: 1.5;
+      margin-bottom: 4px;
+    }
+    .project-card p {
       font-family: 'Inter', 'Noto Sans KR', sans-serif;
-      font-size: .76rem; color: var(--dim);
+      font-size: .76rem;
+      color: var(--dim);
       line-height: 1.8;
       word-break: keep-all;
       overflow-wrap: break-word;
-      margin-bottom: 12px;
     }
-
-    .proj-tags-inline {
-      font-family: 'Space Mono', 'Noto Sans KR', monospace;
-      font-size: .55rem; color: var(--mid);
-      letter-spacing: .06em;
-      line-height: 1.8;
-      margin-bottom: 12px;
-    }
-
-    .proj-links-row { display: flex; gap: 14px; }
-    .proj-link {
+    .project-actions { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; }
+    .project-actions a {
       font-family: 'Space Mono', monospace;
-      font-size: .58rem; color: var(--mid);
-      text-decoration: none; letter-spacing: .08em;
+      font-size: .58rem;
+      color: var(--dark);
+      letter-spacing: .08em;
       text-transform: uppercase;
+      text-decoration: none;
       border-bottom: 1px solid var(--border);
       padding-bottom: 1px;
-      transition: color .15s, border-color .15s;
     }
-    .proj-link:hover { color: var(--dark); border-color: var(--dark); }
-    .proj-link-em { color: var(--dark); border-color: var(--dark); }
-    .proj-link-em:hover { color: var(--dim); }
+    .project-actions a:hover { color: var(--dark); border-color: var(--dark); }
 
     /* ── SKILLS ── */
     #skills { background: var(--white); border-bottom: 1px solid var(--border); }
 
     .skills-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
+      display: grid; grid-template-columns: repeat(2, 1fr);
       border: 1px solid var(--border);
       margin-bottom: 48px;
     }
@@ -408,7 +385,7 @@
     /* ── CONTACT ── */
     #contact {
       background: var(--dark);
-      padding: 88px 48px;
+      padding-block: 88px;
     }
     .contact-inner { max-width: 1280px; margin: 0 auto; }
 
@@ -421,36 +398,31 @@
       margin-bottom: 64px;
     }
 
+    .contact-label {
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: .72rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
     .contact-links {
       display: flex; flex-wrap: wrap; gap: 10px;
       margin-bottom: 28px;
     }
-    .contact-link {
-      font-family: 'Space Mono', monospace;
-      display: inline-flex; align-items: center;
-      padding: 10px 20px;
-      font-size: .62rem; letter-spacing: .1em; text-transform: uppercase;
-      text-decoration: none; transition: all .2s;
+    .social-link {
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
     }
-    .contact-link-primary {
-      background: var(--white); color: var(--dark);
-      border: 1px solid var(--white);
+    .social-link svg { width: 16px; height: 16px; }
+    .contact-links .social-link {
+      color: var(--white);
+      justify-items: start;
     }
-    .contact-link-primary:hover { background: var(--gray); border-color: var(--gray); }
-    .contact-link-em {
-      background: transparent; color: rgba(255,255,255,.45);
-      border: 1px solid rgba(255,255,255,.15);
-    }
-    .contact-link-em:hover {
-      border-color: rgba(255,255,255,.4); color: var(--white);
-    }
-    .contact-plain {
-      font-family: 'Space Mono', monospace;
-      font-size: .65rem; color: rgba(255,255,255,.45);
-      letter-spacing: .08em;
-      line-height: 2;
-      margin-bottom: 56px;
-    }
+    .contact-links .social-link:hover { opacity: .7; }
     .contact-footer {
       font-family: 'Space Mono', monospace;
       font-size: .56rem; color: rgba(255,255,255,.18);
@@ -476,29 +448,19 @@
     }
 
     /* ── RESPONSIVE ── */
-    @media (max-width: 1100px) {
-      /* proj-gallery is horizontal scroll — no grid override needed */
-    }
     @media (max-width: 900px) {
       nav { padding: 0 24px; }
       .nav-links { display: none; }
       .hero-display-wrap { right: 5%; }
       .hero-bottom-left { left: 24px; right: 24px; max-width: 100%; }
       .hero-tl { left: 24px; }
-      .hero-bl { left: 24px; }
       .hero-tr { right: 24px; }
-      .hero-br { right: 24px; }
-      .hero-name-label { display: none; }
       section { padding: 64px 24px; }
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
-      .proj-item { flex: 0 0 170px; }
       .skills-grid { grid-template-columns: 1fr; }
       .skill-category { border-right: none; border-bottom: 1px solid var(--border); }
       .skill-category:last-child { border-bottom: none; }
       footer { flex-direction: column; gap: 8px; text-align: center; }
-    }
-    @media (max-width: 540px) {
-      .proj-item { flex: 0 0 150px; }
     }
   </style>
 </head>
@@ -507,6 +469,19 @@
   <!-- SVG filter defs: grain + blur for hero text -->
   <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
     <defs>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="17.5" cy="6.6" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-youtube" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="m10 9 5 3-5 3z" fill="currentColor"/>
+      </symbol>
       <!-- sharp + grain only -->
       <filter id="fg0" x="-15%" y="-15%" width="130%" height="130%">
         <feTurbulence type="fractalNoise" baseFrequency=".78 .68" numOctaves="3" seed="5" result="noise"/>
@@ -561,11 +536,6 @@
     <!-- corner labels -->
     <span class="hero-corner hero-tl">2024</span>
     <span class="hero-corner hero-tr">2026</span>
-    <span class="hero-corner hero-bl">Creative Designer</span>
-    <span class="hero-corner hero-br">AI Engineer</span>
-
-    <!-- name label right -->
-    <span class="hero-name-label">Yeyoung Lim</span>
 
     <!-- main blurred display text -->
     <div class="hero-display-wrap">
@@ -580,8 +550,9 @@
     <!-- bottom-left desc + cta -->
     <div class="hero-bottom-left">
       <p class="hero-desc">
-        디자인 실무와 AI 엔지니어링을 함께 갖춘 크리에이터.<br>
-        <strong>Microsoft AI School 8기</strong> 수료 · Azure 기반 AI 서비스 개발.
+        <strong>Overview</strong><br>
+        캐릭터와 세계관을 설계하고, 브랜드의 톤앤매너에 맞춘<br>
+        숏폼 콘텐츠를 기획·제작합니다.
       </p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#projects">Projects ↓</a>
@@ -600,33 +571,32 @@
       </div>
       <div class="about-grid">
         <div class="about-meta">
-          Yeyoung Lim<br>
-          Uijeongbu, Korea
+          <strong>Contact</strong>
+          <div class="about-contact">
+            <a href="mailto:alsu5933@gmail.com">alsu5933@gmail.com</a>
+            <a class="social-link" href="https://www.instagram.com/have.a.good.haru/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+            </a>
+            <a class="social-link" href="https://www.youtube.com/@miffyday" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg aria-hidden="true"><use href="#icon-youtube"/></svg>
+            </a>
+          </div>
           <hr class="about-meta-divider">
-          Creative Designer<br>
-          AI Engineer<br>
-          MS AI School 8th
+          Microsoft AI School 8기 수료<br>
+          HFIT 3D CLO 과정 수료<br>
+          패션 디자이너 근무<br>
+          니트패션디자인과 전공
         </div>
         <div>
           <div class="about-name-script">Yeyoung Lim</div>
           <p class="about-text">
-            <strong>임예영.</strong> 크리에이티브 감각과 AI 기술을 잇다.
+            브랜드의 결을 읽어, AI 애니메이션으로 빚어냅니다.<br>
+            하나의 세계관과 캐릭터, 짧은 호흡 안에 오래 남는 인상을 디테일하게 설계합니다.<br>
+            패션을 전공하며 시즌과 소재, 실루엣을 다루던 감각으로, 화면에서 생동감 있는 비주얼라이징으로 브랜딩됩니다.
           </p>
           <p class="about-text">
-            패션 브랜드 <strong>RVD</strong>에서 디자이너로 활동하며 시즌 컬렉션 기획부터
-            소재 선정, 생산 커뮤니케이션까지 크리에이티브 실무 전반을 경험했습니다.
-            동시에 카카오톡 테마를 직접 기획하고 판매하며 감각을 상업적으로 구현하는 일도 이어왔습니다.
-          </p>
-          <p class="about-text">
-            크리에이티브 실무 안에서 반복적으로 마주치는 것들 — 패턴을 읽는 눈, 사용자를 상상하는 힘,
-            데이터에서 맥락을 찾는 감각 — 이 기술과 닿아 있다는 걸 알게 됐습니다.
-            <strong>Microsoft AI School 8기</strong>를 통해
-            Python, ML·DL, Azure AI Services, Computer Vision, NLP 등
-            AI 서비스 개발을 체계적으로 익혔고, 상표 유사도 분석·HR SaaS·음식 탐지 서비스 등
-            다양한 프로젝트를 직접 만들었습니다.
-          </p>
-          <p class="about-text">
-            <strong>디자인의 언어로 기술을 다루는 사람입니다.</strong>
+            감각은 깊게, 실행은 치밀하게.<br>
+            원하는 무드를 가장 선명하게 기억되는 장면을 만듭니다.
           </p>
         </div>
       </div>
@@ -639,212 +609,87 @@
       <div class="section-header">
         <span class="section-num">02</span>
         <h2 class="section-title">Projects</h2>
-        <span class="section-count">10 works</span>
+        <span class="section-count">6 works</span>
       </div>
 
-      <div class="proj-slider-wrap">
-        <div class="proj-slider-nav">
-          <button class="proj-nav-btn" id="proj-prev">←</button>
-          <button class="proj-nav-btn" id="proj-next">→</button>
-        </div>
-
-        <div class="proj-gallery" id="proj-gallery">
-
-          <!-- 01 Converge -->
-          <div class="proj-item">
-            <span class="proj-item-num">01</span>
-            <div class="proj-img" style="background:#000;">
-              <img src="images/converge.png" alt="Converge">
-              <div class="proj-img-overlay">
-                <p>세상의 모든 소음과 불균형은 결국 0에 수렴한다.<br>센서 정밀성과 미적 편향 사이의 간극.<br>AI는 분석하는 척하고, 기술은 당신의 인식을 왜곡한다.<br>당신이 맞춘 수평이 정말로 수평인가?</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">Converge</div>
-              <div class="proj-year">2026 · GDG Busan AI Hackathon</div>
-              <div class="proj-tags-inline">React · TypeScript · Gemini Vision · DeviceOrientation API</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://converge-dkwi.vercel.app/" target="_blank">Live ↗</a>
-                <a class="proj-link" href="https://github.com/yeyounglim-01/converge" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+      <div class="project-controls" aria-label="프로젝트 슬라이드 이동">
+        <button type="button" aria-label="이전 프로젝트" aria-controls="project-slider" data-project-direction="-1">←</button>
+        <button type="button" aria-label="다음 프로젝트" aria-controls="project-slider" data-project-direction="1">→</button>
+      </div>
+      <div class="project-slider" id="project-slider">
+        <article class="project-card" data-video-id="G8TVwC8ZsMw">
+          <span class="project-number" aria-hidden="true">01</span>
+          <div class="project-media">
+            <img src="images/projects/tomorrow-v1-grid-safe.jpg" alt="" loading="lazy" decoding="async">
           </div>
-
-          <!-- 02 Cro-share -->
-          <div class="proj-item">
-            <span class="proj-item-num">02</span>
-            <div class="proj-img">
-              <img src="images/cro-share.png" alt="Cro-share">
-              <div class="proj-img-overlay">
-                <p>이미지를 뜨개질 도안으로 변환하는 웹 앱.<br>Median Cut 색상 양자화 · Canvas 기반 도안 에디터<br>18가지 CYC 표준 기호 · Pinterest 스타일<br>커뮤니티 갤러리.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">Cro-share</div>
-              <div class="proj-year">2026</div>
-              <div class="proj-tags-inline">Next.js · TypeScript · Tailwind CSS v4 · Canvas API · Zustand</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://github.com/yeyounglim-01/cro-share" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+          <h3>明日の街 / TOMORROW</h3>
+          <span class="project-type">AI Anime Short Film</span>
+          <p>중력이 뒤집히는 순간, 하루의 시차를 둔 두 도시가 잠시 연결되는 SF 애니메이션.</p>
+          <div class="project-actions">
+            <a href="https://www.behance.net/gallery/260306133/-TOMORROW-AI-Anime-Short-Film" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
           </div>
-
-          <!-- 03 AI Virtual Try-On -->
-          <div class="proj-item">
-            <span class="proj-item-num">03</span>
-            <div class="proj-img">
-              <img src="images/vto.png" alt="AI Virtual Try-On">
-              <div class="proj-img-overlay">
-                <p>LoRA 파인튜닝 + IDM-VTON 기반<br>AI 가상 피팅 서비스.<br>텍스트 or 사진으로 아바타 생성 후<br>옷을 가상으로 입히는 파이프라인.<br>HuggingFace Spaces 배포.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">AI Virtual Try-On</div>
-              <div class="proj-year">2025</div>
-              <div class="proj-tags-inline">Stable Diffusion XL · LoRA · IDM-VTON · Streamlit</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://huggingface.co/spaces/limyeyonug/ai-virtual-tryon" target="_blank">Live ↗</a>
-                <a class="proj-link" href="https://github.com/yeyounglim-01/ai-virtual-tryon" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+        </article>
+        <article class="project-card" data-video-id="k4YrcBeRCs0">
+          <span class="project-number" aria-hidden="true">02</span>
+          <div class="project-media">
+            <img src="images/projects/yeoon-cover.jpg" alt="" loading="lazy" decoding="async">
           </div>
-
-          <!-- 04 Docsy -->
-          <div class="proj-item">
-            <span class="proj-item-num">04</span>
-            <div class="proj-img">
-              <img src="images/docsy.png" alt="Docsy">
-              <div class="proj-img-overlay">
-                <p>Gemini 기반 AI 문서 자동화 에이전트.<br>Review-First 워크플로우.<br>Firebase + Cloud Run 배포.<br>Gemini 해커톤 제출작.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">Docsy</div>
-              <div class="proj-year">2026</div>
-              <div class="proj-tags-inline">React · Gemini · Node.js · Firebase</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://docsy.cyou/" target="_blank">Live ↗</a>
-                <a class="proj-link" href="https://github.com/dailykim149656-source/markdown-muse" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+          <h3>餘溫</h3>
+          <span class="project-type">AI Anime</span>
+          <p>지나간 일상에 남은 온기와 그리움을 그린 애니메이션.</p>
+          <div class="project-actions">
+            <a href="https://www.behance.net/gallery/259699647/-AI-anime" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
           </div>
-
-          <!-- 05 Tip -->
-          <div class="proj-item">
-            <span class="proj-item-num">05</span>
-            <div class="proj-img">
-              <img src="images/tip.jpg" alt="Tip">
-              <div class="proj-img-overlay">
-                <p>상표법 3대 기준(외관·칭호·관념)<br>AI 유사도 분석 시스템.<br>CNN·ResNet50 + 의미 임베딩 결합.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">Tip — 상표 유사도</div>
-              <div class="proj-year">2025 · MS AI School 우수상 (2위)</div>
-              <div class="proj-tags-inline">PyTorch · ResNet50 · Embedding · OpenAI</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://github.com/yeyounglim-01/similarity_model_visual-semantic" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+        </article>
+        <article class="project-card" data-video-id="cC2NvOnbAo4">
+          <span class="project-number" aria-hidden="true">03</span>
+          <div class="project-media">
+            <img src="images/projects/afterimage-cover.jpg" alt="" loading="lazy" decoding="async">
           </div>
-
-          <!-- 06 꿀단지 -->
-          <div class="proj-item">
-            <span class="proj-item-num">06</span>
-            <div class="proj-img">
-              <img src="images/honeypot.png" alt="꿀단지">
-              <div class="proj-img-overlay">
-                <p>퇴사 지식 소실 방지 AI HR SaaS.<br>RAG 인수인계서 자동 생성<br>+ AI 멘토 챗봇.<br>Frontend Lead.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">꿀단지 (HoneyPot)</div>
-              <div class="proj-year">2025</div>
-              <div class="proj-tags-inline">React · FastAPI · Azure OpenAI · RAG</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://github.com/yeyounglim-01/honeypot_proto" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+          <h3>殘像 / AFTERIMAGE</h3>
+          <span class="project-type">AI Concept Film</span>
+          <p>1990년대 홍콩 영화에서 출발해 빛과 색, 스쳐 가는 시선으로 도시의 친밀함과 기억을 그린 콘셉트 필름.</p>
+          <div class="project-actions">
+            <a href="https://www.behance.net/gallery/260056325/-AI-concept-film" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
           </div>
-
-          <!-- 07 찍먹 -->
-          <div class="proj-item">
-            <span class="proj-item-num">07</span>
-            <div class="proj-img">
-              <img src="images/zzickmeok.png" alt="찍먹">
-              <div class="proj-img-overlay">
-                <p>YOLOv11 기반 음식 탐지.<br>약물-식품 상호작용 분석 서비스.<br>MS AI School 자유 프로젝트.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">찍먹 (Zzickmeok)</div>
-              <div class="proj-year">2025</div>
-              <div class="proj-tags-inline">YOLOv11 · Computer Vision · Azure AI</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://github.com/yeyounglim-01/zzickmeok_proj" target="_blank">GitHub ↗</a>
-              </div>
-            </div>
+        </article>
+        <article class="project-card" data-video-id="3nY4fg8zWY0">
+          <span class="project-number" aria-hidden="true">04</span>
+          <div class="project-media">
+            <img class="project-cover-right" src="images/projects/parallel-cover.jpg" alt="" loading="lazy" decoding="async">
           </div>
-
-          <!-- 08 Cosmos -->
-          <div class="proj-item">
-            <span class="proj-item-num">08</span>
-            <div class="proj-img" style="background:#111;">
-              <img src="images/cosmos.jpg" alt="Cosmos">
-              <div class="proj-img-overlay">
-                <p>디스토피아풍 버추얼 패션 브랜드.<br>3D CLO 가상 의류 구현.<br>생성형 AI 워크플로우 활용.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">Cosmos</div>
-              <div class="proj-year">2024</div>
-              <div class="proj-tags-inline">3D CLO · Illustrator · Photoshop · Gen AI</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="pdfs/cosmos.pdf" target="_blank">PDF ↗</a>
-              </div>
-            </div>
+          <h3>평행미궁 / PARALLEL</h3>
+          <span class="project-type">Visual Novel Opening</span>
+          <p>두 인물과 어두운 교실을 배경으로 미스터리를 예고하는 비주얼 노벨 오프닝.</p>
+          <div class="project-actions">
+            <a href="https://youtu.be/3nY4fg8zWY0" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
           </div>
-
-          <!-- 09 KakaoTalk Theme -->
-          <div class="proj-item">
-            <span class="proj-item-num">09</span>
-            <div class="proj-img">
-              <img src="images/kakao.png" alt="KakaoTalk Theme">
-              <div class="proj-img-overlay">
-                <p>카카오톡 테마 크리에이터 활동.<br>고양이 · 천사 · 복숭아 등<br>직접 디자인한 테마 5종 판매 중.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">KakaoTalk Theme</div>
-              <div class="proj-year">2024–</div>
-              <div class="proj-tags-inline">Graphic Design · Illustration · Kakao</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://posty.pe/sj9jpwd" target="_blank">Store ↗</a>
-              </div>
-            </div>
+        </article>
+        <article class="project-card" data-video-id="3CUHoUE4YN0">
+          <span class="project-number" aria-hidden="true">05</span>
+          <div class="project-media">
+            <img src="images/projects/red-envelope-cover-v3.jpg" alt="" loading="lazy" decoding="async">
           </div>
-
-          <!-- 10 RVD Fashion Design -->
-          <div class="proj-item">
-            <span class="proj-item-num">10</span>
-            <div class="proj-img">
-              <img src="images/rvd.png" alt="RVD Fashion Design">
-              <div class="proj-img-overlay">
-                <p>패션 브랜드 알브이디(RVD) 재직.<br>컬렉션 기획 · 생산 커뮤니케이션.<br>시즌 디자인 작업물.</p>
-              </div>
-            </div>
-            <div class="proj-info">
-              <div class="proj-name">RVD — Fashion Design</div>
-              <div class="proj-year">2023–2024</div>
-              <div class="proj-tags-inline">Collection Planning · Visual Design</div>
-              <div class="proj-links-row">
-                <a class="proj-link proj-link-em" href="https://acrobat.adobe.com/id/urn:aaid:sc:AP:73bf33f6-3c03-4b38-98d7-94b15c0156d6" target="_blank">Portfolio ↗</a>
-              </div>
-            </div>
+          <h3>The Red Envelope</h3>
+          <span class="project-type">Short Film</span>
+          <p>빗속의 도시, 붉은 봉투 하나에 얽힌 이야기.</p>
+          <div class="project-actions">
+            <a href="https://youtu.be/3CUHoUE4YN0" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
           </div>
-
-        </div><!-- /proj-gallery -->
-      </div><!-- /proj-slider-wrap -->
+        </article>
+        <article class="project-card" data-video-id="siJQCdejgAA">
+          <span class="project-number" aria-hidden="true">06</span>
+          <div class="project-media">
+            <img src="images/projects/catch-that-shadow-cover.jpg" alt="" loading="lazy" decoding="async">
+          </div>
+          <h3>그림자를 잡아라 / Catch That Shadow!!!</h3>
+          <span class="project-type">AI Short Film</span>
+          <p>그림자를 쫓는 인물의 추격을 담은 AI 애니메이션 숏폼.</p>
+          <div class="project-actions">
+            <a href="https://youtube.com/shorts/siJQCdejgAA" target="_blank" rel="noopener noreferrer">프로젝트 보기 ↗</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -853,50 +698,28 @@
     <div class="section-wrap">
       <div class="section-header">
         <span class="section-num">03</span>
-        <h2 class="section-title">Skills & Stack</h2>
+        <h2 class="section-title">Skills &amp; Tools</h2>
       </div>
       <div class="skills-grid">
         <div class="skill-category">
           <div class="skill-cat-title">Creative Design</div>
-          <div class="skill-cat-sub">디자인 & 기획</div>
+          <div class="skill-cat-sub">디자인 · 영상 편집</div>
           <div class="skill-tags">
-            <span class="skill-tag">비주얼 디자인</span>
-            <span class="skill-tag">콘셉트 기획</span>
-            <span class="skill-tag">3D CLO</span>
-            <span class="skill-tag">Illustrator</span>
             <span class="skill-tag">Photoshop</span>
-            <span class="skill-tag">InDesign</span>
+            <span class="skill-tag">Illustrator</span>
+            <span class="skill-tag">Lightroom</span>
             <span class="skill-tag">Figma</span>
+            <span class="skill-tag">3D CLO</span>
+            <span class="skill-tag">CapCut</span>
           </div>
         </div>
         <div class="skill-category">
-          <div class="skill-cat-title">AI / ML Engineering</div>
-          <div class="skill-cat-sub">기술 스택</div>
+          <div class="skill-cat-title">Generative AI</div>
+          <div class="skill-cat-sub">이미지 · 영상 생성</div>
           <div class="skill-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">PyTorch</span>
-            <span class="skill-tag">Azure OpenAI</span>
-            <span class="skill-tag">Azure AI Search</span>
-            <span class="skill-tag">Azure ML</span>
-            <span class="skill-tag">RAG</span>
-            <span class="skill-tag">GPT-4o · Gemini</span>
-            <span class="skill-tag">Computer Vision</span>
-            <span class="skill-tag">NLP</span>
-            <span class="skill-tag">YOLOv11</span>
-          </div>
-        </div>
-        <div class="skill-category">
-          <div class="skill-cat-title">Frontend & Tools</div>
-          <div class="skill-cat-sub">개발 도구</div>
-          <div class="skill-tags">
-            <span class="skill-tag">React · TypeScript</span>
-            <span class="skill-tag">Tailwind CSS</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">Django</span>
-            <span class="skill-tag">Flutter</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Google Cloud</span>
-            <span class="skill-tag">Git / GitHub</span>
+            <span class="skill-tag">Higgsfield</span>
+            <span class="skill-tag">ChatGPT</span>
+            <span class="skill-tag">Stable Diffusion</span>
           </div>
         </div>
       </div>
@@ -922,51 +745,80 @@
       <h2 class="contact-headline">
         Yeyoung<br>Lim.
       </h2>
+      <h3 class="contact-label">Contact</h3>
       <div class="contact-links">
-        <a class="contact-link contact-link-primary"
-           href="https://www.linkedin.com/in/yeyoung-lim-346708392"
-           target="_blank">LinkedIn ↗</a>
-        <a class="contact-link contact-link-em"
-           href="https://github.com/yeyounglim-01"
-           target="_blank">GitHub ↗</a>
+        <a class="social-link" href="mailto:alsu5933@gmail.com" aria-label="이메일 보내기">
+          <svg aria-hidden="true"><use href="#icon-mail"/></svg>
+        </a>
+        <a class="social-link" href="https://www.instagram.com/have.a.good.haru/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg aria-hidden="true"><use href="#icon-instagram"/></svg>
+        </a>
+        <a class="social-link" href="https://www.youtube.com/@miffyday" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg aria-hidden="true"><use href="#icon-youtube"/></svg>
+        </a>
       </div>
-      <!-- <div class="contact-plain">
-        alsu5933@gmail.com<br>
-        010-8406-3734
-      </div> -->
-      <p class="contact-footer">© 2025 Yeyoung Lim. All rights reserved.</p>
+      <p class="contact-footer">© 2026 Yeyoung Lim. All rights reserved.</p>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <span class="footer-logo" style="font-family:'Inter',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.25);">Yeyoung Lim</span>
-    <span class="footer-copy">Creative Designer × AI Engineer · Seoul, Korea</span>
+    <span class="footer-copy">AI Creative Designer · Visual Storytelling · Seoul, Korea</span>
   </footer>
 
   <script>
-    // ── Project slider nav ──
-    const gallery = document.getElementById('proj-gallery');
-    document.getElementById('proj-prev').addEventListener('click', () => {
-      gallery.scrollBy({ left: -260, behavior: 'smooth' });
-    });
-    document.getElementById('proj-next').addEventListener('click', () => {
-      gallery.scrollBy({ left: 260, behavior: 'smooth' });
+    const projectSlider = document.getElementById('project-slider');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    const hoverPreview = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let activePreview = null;
+    let previewTimer = null;
+
+    function stopProjectPreview() {
+      window.clearTimeout(previewTimer);
+      activePreview?.remove();
+      activePreview = null;
+    }
+
+    projectSlider.querySelectorAll('[data-video-id]').forEach((card) => {
+      card.addEventListener('pointerenter', (event) => {
+        if (event.pointerType !== 'mouse' || !hoverPreview.matches || reduceMotion.matches) return;
+        stopProjectPreview();
+        previewTimer = window.setTimeout(() => {
+          const videoId = card.dataset.videoId;
+          const player = document.createElement('iframe');
+          player.className = 'project-preview';
+          player.title = card.querySelector('h3').textContent;
+          player.tabIndex = -1;
+          player.setAttribute('aria-hidden', 'true');
+          player.allow = 'autoplay';
+          player.referrerPolicy = 'strict-origin-when-cross-origin';
+          player.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&controls=0&loop=1&playlist=${videoId}`;
+          card.querySelector('.project-media').append(player);
+          activePreview = player;
+        }, 180);
+      });
+      card.addEventListener('pointerleave', stopProjectPreview);
     });
 
-    // ── Card spread animation: fires when gallery itself enters view ──
-    const projItems = document.querySelectorAll('.proj-item');
-    const galleryObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          projItems.forEach((item, i) => {
-            setTimeout(() => item.classList.add('proj-visible'), i * 70);
-          });
-          galleryObserver.unobserve(entry.target);
-        }
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopProjectPreview();
+    });
+    reduceMotion.addEventListener('change', stopProjectPreview);
+    hoverPreview.addEventListener('change', stopProjectPreview);
+
+    document.querySelectorAll('[data-project-direction]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const cardWidth = projectSlider.firstElementChild.offsetWidth;
+        const gap = parseFloat(getComputedStyle(projectSlider).columnGap);
+        const distance = cardWidth + gap;
+        projectSlider.scrollBy({
+          left: Number(button.dataset.projectDirection) * distance,
+          behavior: reduceMotion.matches ? 'instant' : 'smooth',
+        });
       });
-    }, { threshold: 0.1 });
-    galleryObserver.observe(document.getElementById('proj-gallery'));
+    });
   </script>
 </body>
 </html>
